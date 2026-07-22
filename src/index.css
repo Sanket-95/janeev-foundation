@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Noto Sans Devanagari', 'Poppins', system-ui, sans-serif;
+
+  --color-primary-50: #eefaf0;
+  --color-primary-100: #d5f2db;
+  --color-primary-200: #aee4ba;
+  --color-primary-300: #7bcf90;
+  --color-primary-400: #48b467;
+  --color-primary-500: #26974a;
+  --color-primary-600: #1a7a39;
+  --color-primary-700: #166030;
+  --color-primary-800: #144d29;
+  --color-primary-900: #0f3a1f;
+  --color-primary-950: #082013;
+
+  --color-accent-50: #fff7ec;
+  --color-accent-100: #ffecd3;
+  --color-accent-200: #ffd5a5;
+  --color-accent-300: #ffb86d;
+  --color-accent-400: #ff9433;
+  --color-accent-500: #f97a0c;
+  --color-accent-600: #ea5d07;
+  --color-accent-700: #c2440a;
+  --color-accent-800: #9a3610;
+  --color-accent-900: #7c2e11;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-primary-950);
+}
+
+.section-container {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .section-container {
+    padding-inline: 2.5rem;
+  }
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
