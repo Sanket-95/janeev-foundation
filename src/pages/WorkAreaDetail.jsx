@@ -14,25 +14,24 @@ export default function WorkAreaDetail() {
         <img src={area.image} alt={area.title} className="h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-primary-950/85 via-primary-950/30 to-transparent" />
         <div className="section-container absolute inset-x-0 bottom-0 pb-8 text-white">
-          <span className="text-4xl">{area.icon}</span>
-          <h1 className="mt-2 text-3xl font-extrabold sm:text-4xl">{area.title}</h1>
+          <h1 className="text-3xl font-extrabold sm:text-4xl">{area.title}</h1>
         </div>
       </div>
 
       <section className="section-container py-16">
         <div className="grid gap-12 lg:grid-cols-3">
           <div className="lg:col-span-2">
-            <p className="text-lg leading-relaxed text-primary-900/80">{area.fullDesc}</p>
+            <p className="text-lg leading-relaxed text-primary-900/90">{area.fullDesc}</p>
             <Link
               to="/volunteer"
-              className="mt-8 inline-block rounded-full bg-primary-700 px-6 py-3 text-sm font-bold text-white hover:bg-primary-800"
+              className="mt-8 inline-block rounded-full bg-gradient-to-r from-primary-700 to-primary-900 px-6 py-3 text-sm font-bold text-white shadow-sm transition-all duration-300 hover:from-primary-800 hover:to-primary-950"
             >
               या उपक्रमात सहभागी व्हा
             </Link>
           </div>
 
           <aside>
-            <h3 className="mb-4 text-sm font-bold uppercase tracking-wide text-primary-900/50">इतर कार्यक्षेत्रे</h3>
+            <h3 className="mb-4 text-sm font-bold uppercase tracking-wide text-primary-900/70">इतर कार्यक्षेत्रे</h3>
             <ul className="space-y-2">
               {otherAreas.map((a) => (
                 <li key={a.slug}>
@@ -40,7 +39,7 @@ export default function WorkAreaDetail() {
                     to={`/our-work/${a.slug}`}
                     className="flex items-center gap-2 rounded-lg border border-primary-100 px-4 py-2.5 text-sm font-semibold text-primary-800 hover:bg-primary-50"
                   >
-                    <span>{a.icon}</span> {a.title}
+                    {a.title}
                   </Link>
                 </li>
               ))}

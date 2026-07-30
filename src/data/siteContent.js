@@ -6,8 +6,8 @@
 
 export const orgInfo = {
   name: 'जाणीव फाउंडेशन',
-  tagline: 'साथी',
-  fullName: 'जाणीव साथी फाउंडेशन, रत्नागिरी',
+  tagline: 'रत्नागिरी',
+  fullName: 'जाणीव फाउंडेशन, रत्नागिरी',
   shortLine: 'एक पाऊल समाजासाठी... एक वाटचाल परिवर्तनासाठी...',
   phone: '9422003128',
   email: 'janeevfoundationratnagiri@gmail.com',
@@ -19,7 +19,7 @@ export const orgInfo = {
     facebook: '#',
     instagram: '#',
     youtube: '#',
-    whatsapp: '#',
+    whatsapp: `https://wa.me/${import.meta.env.VITE_WHATSAPP_NUMBER}`,
   },
 }
 
@@ -65,10 +65,9 @@ export const navigation = [
     children: 'work-areas',
   },
   { label: 'गॅलरी', path: '/gallery' },
-  { label: 'माध्यमे', path: '/media-coverage' },
+  { label: 'प्रसार माध्यमे', path: '/media-coverage' },
   { label: 'पुरस्कार', path: '/awards' },
   { label: 'CSR सहकार्य', path: '/csr-partnership' },
   { label: 'स्वयंसेवक बना', path: '/volunteer' },
-  { label: 'बातम्या', path: '/news-events' },
   { label: 'संपर्क साधा', path: '/contact' },
 ]

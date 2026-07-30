@@ -15,7 +15,7 @@ export default function About() {
         <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
           <div>
             <SectionHeading title={about.subheading} />
-            <p className="mt-4 leading-relaxed text-primary-900/80">{about.intro}</p>
+            <p className="mt-4 leading-relaxed text-primary-900/90">{about.intro}</p>
             <div className="mt-6 flex flex-wrap gap-2">
               {org.registrations.map((reg) => (
                 <span key={reg} className="rounded-full bg-primary-100 px-3 py-1 text-xs font-bold text-primary-700">
@@ -33,7 +33,7 @@ export default function About() {
           <SectionHeading title={about.journeyHeading} center />
           <div className="mx-auto mt-8 max-w-3xl space-y-5">
             {about.journey.map((para, i) => (
-              <p key={i} className="text-center leading-relaxed text-primary-900/80">
+              <p key={i} className="text-center leading-relaxed text-primary-900/90">
                 {para}
               </p>
             ))}
@@ -44,14 +44,14 @@ export default function About() {
       <section className="section-container py-16">
         <div className="grid gap-8 sm:grid-cols-2">
           <div className="rounded-2xl border border-primary-100 bg-white p-8 shadow-sm">
-            <span className="text-3xl">🔭</span>
-            <h3 className="mt-3 text-xl font-bold text-primary-800">{about.vision.heading}</h3>
-            <p className="mt-2 leading-relaxed text-primary-900/70">{about.vision.text}</p>
+            <span className="inline-block h-1.5 w-14 rounded-full bg-primary-600" />
+            <h3 className="mt-4 text-xl font-bold text-primary-800">{about.vision.heading}</h3>
+            <p className="mt-2 leading-relaxed text-primary-900/80">{about.vision.text}</p>
           </div>
           <div className="rounded-2xl border border-accent-100 bg-white p-8 shadow-sm">
-            <span className="text-3xl">🎯</span>
-            <h3 className="mt-3 text-xl font-bold text-accent-600">{about.mission.heading}</h3>
-            <p className="mt-2 leading-relaxed text-primary-900/70">{about.mission.text}</p>
+            <span className="inline-block h-1.5 w-14 rounded-full bg-accent-500" />
+            <h3 className="mt-4 text-xl font-bold text-accent-600">{about.mission.heading}</h3>
+            <p className="mt-2 leading-relaxed text-primary-900/80">{about.mission.text}</p>
           </div>
         </div>
       </section>

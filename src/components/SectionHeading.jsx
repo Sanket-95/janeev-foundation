@@ -8,7 +8,7 @@ export default function SectionHeading({ eyebrow, title, subtitle, center = fals
       )}
       <h2 className="text-3xl font-extrabold text-primary-900 sm:text-4xl">{title}</h2>
       {subtitle && (
-        <p className={`mt-3 text-primary-900/70 ${center ? 'mx-auto max-w-2xl' : 'max-w-2xl'}`}>
+        <p className={`mt-3 text-primary-900/80 ${center ? 'mx-auto max-w-2xl' : 'max-w-2xl'}`}>
           {subtitle}
         </p>
       )}

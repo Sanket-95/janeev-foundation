@@ -12,11 +12,14 @@ import { workAreas, getWorkAreaBySlug } from './workAreas'
 import { galleryItems, galleryCategories } from './gallery'
 import { mediaCoverage } from './mediaCoverage'
 import { awards } from './awards'
+import { banners } from './banners'
 
 export const getOrgInfo = () => orgInfo
 export const getStats = () => stats
 export const getAbout = () => about
 export const getNavigation = () => navigation
+
+export const getBanners = () => banners
 
 export const getWorkAreas = () => workAreas
 export const getWorkArea = (slug) => getWorkAreaBySlug(slug)

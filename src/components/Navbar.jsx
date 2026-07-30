@@ -18,26 +18,25 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 shadow-sm">
       {/* Top utility bar */}
-      <div className="hidden bg-primary-800 text-primary-50 md:block">
+      <div className="hidden bg-gradient-to-r from-primary-800 to-primary-900 text-primary-50 md:block">
         <div className="section-container flex items-center justify-between py-1.5 text-xs">
           <div className="flex items-center gap-4">
             <a href={`tel:${orgInfo.phone}`} className="flex items-center gap-1.5 hover:text-accent-300">
-              📞 {orgInfo.phone}
+              {orgInfo.phone}
             </a>
             <a href={`mailto:${orgInfo.email}`} className="flex items-center gap-1.5 hover:text-accent-300">
-              ✉️ {orgInfo.email}
+              {orgInfo.email}
             </a>
           </div>
           <div className="flex items-center gap-3">
             <Link to="/gallery" className="hover:text-accent-300">गॅलरी</Link>
-            <Link to="/news-events" className="hover:text-accent-300">बातम्या</Link>
             <Link to="/contact" className="hover:text-accent-300">संपर्क</Link>
           </div>
         </div>
       </div>
 
       {/* Main nav */}
-      <div className="bg-white">
+      <div className="border-b border-primary-100 bg-white">
         <div className="section-container flex items-center justify-between py-2.5">
           <Logo />
 
@@ -59,7 +58,6 @@ export default function Navbar() {
                       to={`/our-work/${area.slug}`}
                       className="flex items-center gap-2 px-4 py-2 text-sm text-primary-900 hover:bg-primary-50 hover:text-accent-600"
                     >
-                      <span>{area.icon}</span>
                       {area.title}
                     </Link>
                   ))}
@@ -68,17 +66,16 @@ export default function Navbar() {
             </div>
 
             <NavLink to="/gallery" className={navLinkClass}>गॅलरी</NavLink>
-            <NavLink to="/media-coverage" className={navLinkClass}>माध्यमे</NavLink>
+            <NavLink to="/media-coverage" className={navLinkClass}>प्रसार माध्यमे</NavLink>
             <NavLink to="/awards" className={navLinkClass}>पुरस्कार</NavLink>
             <NavLink to="/csr-partnership" className={navLinkClass}>CSR सहकार्य</NavLink>
             <NavLink to="/volunteer" className={navLinkClass}>स्वयंसेवक बना</NavLink>
-            <NavLink to="/news-events" className={navLinkClass}>बातम्या</NavLink>
           </nav>
 
           <div className="hidden lg:block">
             <Link
               to="/contact"
-              className="rounded-full bg-primary-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-600"
+              className="rounded-full bg-gradient-to-r from-primary-700 to-primary-900 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:from-accent-600 hover:to-accent-800"
             >
               संपर्क साधा
             </Link>
@@ -108,19 +105,18 @@ export default function Navbar() {
                 to={`/our-work/${area.slug}`}
                 className="py-1.5 pl-4 text-sm text-primary-800"
               >
-                {area.icon} {area.title}
+                {area.title}
               </Link>
             ))}
             <Link onClick={() => setMobileOpen(false)} to="/gallery" className="py-2.5 text-sm font-semibold text-primary-900">गॅलरी</Link>
-            <Link onClick={() => setMobileOpen(false)} to="/media-coverage" className="py-2.5 text-sm font-semibold text-primary-900">माध्यमे</Link>
+            <Link onClick={() => setMobileOpen(false)} to="/media-coverage" className="py-2.5 text-sm font-semibold text-primary-900">प्रसार माध्यमे</Link>
             <Link onClick={() => setMobileOpen(false)} to="/awards" className="py-2.5 text-sm font-semibold text-primary-900">पुरस्कार</Link>
             <Link onClick={() => setMobileOpen(false)} to="/csr-partnership" className="py-2.5 text-sm font-semibold text-primary-900">CSR सहकार्य</Link>
             <Link onClick={() => setMobileOpen(false)} to="/volunteer" className="py-2.5 text-sm font-semibold text-primary-900">स्वयंसेवक बना</Link>
-            <Link onClick={() => setMobileOpen(false)} to="/news-events" className="py-2.5 text-sm font-semibold text-primary-900">बातम्या</Link>
             <Link
               onClick={() => setMobileOpen(false)}
               to="/contact"
-              className="mt-2 rounded-full bg-primary-700 px-5 py-2.5 text-center text-sm font-semibold text-white"
+              className="mt-2 rounded-full bg-gradient-to-r from-primary-700 to-primary-900 px-5 py-2.5 text-center text-sm font-semibold text-white shadow-sm"
             >
               संपर्क साधा
             </Link>

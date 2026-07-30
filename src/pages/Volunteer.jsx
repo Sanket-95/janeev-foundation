@@ -31,11 +31,11 @@ export default function Volunteer() {
       <section className="section-container grid gap-12 py-16 lg:grid-cols-2">
         <div>
           <h2 className="text-2xl font-extrabold text-primary-900">स्वयंसेवक का व्हावे?</h2>
-          <ul className="mt-5 space-y-4 text-primary-900/75">
-            <li className="flex gap-3"><span>🌍</span> प्रत्यक्ष ग्रामीण भागात सामाजिक कार्याचा अनुभव घ्या.</li>
-            <li className="flex gap-3"><span>🧑‍🤝‍🧑</span> २५०+ स्वयंसेवकांच्या टीमचा भाग व्हा.</li>
-            <li className="flex gap-3"><span>🎓</span> शिक्षण, आरोग्य, पर्यावरण अशा तुमच्या आवडीच्या क्षेत्रात योगदान द्या.</li>
-            <li className="flex gap-3"><span>🏅</span> प्रमाणपत्र व सामाजिक ओळख मिळवा.</li>
+          <ul className="mt-5 list-inside list-disc space-y-3 text-primary-900/85 marker:text-primary-500">
+            <li>प्रत्यक्ष ग्रामीण भागात सामाजिक कार्याचा अनुभव घ्या.</li>
+            <li>२५०+ स्वयंसेवकांच्या टीमचा भाग व्हा.</li>
+            <li>शिक्षण, आरोग्य, पर्यावरण अशा तुमच्या आवडीच्या क्षेत्रात योगदान द्या.</li>
+            <li>प्रमाणपत्र व सामाजिक ओळख मिळवा.</li>
           </ul>
         </div>
 
@@ -104,7 +104,7 @@ export default function Volunteer() {
           <button
             type="submit"
             disabled={status === 'sending'}
-            className="w-full rounded-full bg-primary-700 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-primary-800 disabled:opacity-60"
+            className="w-full rounded-full bg-gradient-to-r from-primary-700 to-primary-900 px-6 py-3 text-sm font-bold text-white shadow-sm transition-all duration-300 hover:from-primary-800 hover:to-primary-950 disabled:opacity-60"
           >
             {status === 'sending' ? 'पाठवत आहे...' : 'नोंदणी करा'}
           </button>

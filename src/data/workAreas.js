@@ -1,18 +1,15 @@
 import educationImg from '../assets/images/education-school-supplies.jpg'
 import healthImg from '../assets/images/blood-donation-camp.jpg'
 import womenImg from '../assets/images/rural-development-community-meeting.jpg'
-import environmentImg from '../assets/images/environment-plantation-official.jpg'
 import skillImg from '../assets/images/skill-development-computer-lab.jpg'
-import bloodImg from '../assets/images/blood-donation-camp.jpg'
-import ruralImg from '../assets/images/rural-development-school-building.jpg'
-import disasterImg from '../assets/images/disaster-management-relief.jpg'
+import environmentImg from '../assets/images/environment-plantation-official.jpg'
+import culturalSportsImg from '../assets/images/gallery-fundraiser-event.jpg'
 
-// Each work area maps 1:1 to the "आमचे कार्य" dropdown in the approved
-// design. `slug` drives the /our-work/:slug route.
+// Six curated categories shown in the "आमचे कार्यक्षेत्रे" section (Home +
+// /our-work) and the nav dropdown. `slug` drives the /our-work/:slug route.
 export const workAreas = [
   {
     slug: 'education',
-    icon: '📚',
     title: 'शिक्षण',
     shortDesc: 'गुणवत्तापूर्ण शिक्षणासाठी आमची वचनबद्धता',
     fullDesc:
@@ -22,7 +19,6 @@ export const workAreas = [
   },
   {
     slug: 'health-care',
-    icon: '❤️',
     title: 'आरोग्य सेवा',
     shortDesc: 'आरोग्य शिबिरे आणि वैद्यकीय मदत',
     fullDesc:
@@ -31,28 +27,16 @@ export const workAreas = [
     image: healthImg,
   },
   {
-    slug: 'women-empowerment',
-    icon: '👩',
-    title: 'महिला सक्षमीकरण',
+    slug: 'women-health-nutrition',
+    title: 'महिला आरोग्य व पोषण',
     shortDesc: 'महिलांच्या आरोग्य, पोषण आणि स्वावलंबनासाठी उपक्रम',
     fullDesc:
-      'स्वयंरोजगार प्रशिक्षण, आरोग्य व पोषण मार्गदर्शन, बचत गट बळकटीकरण आणि कौशल्य विकास.',
+      'महिलांसाठी आरोग्य तपासणी, पोषण मार्गदर्शन, स्वयंरोजगार प्रशिक्षण आणि बचत गट बळकटीकरणाच्या माध्यमातून सक्षमीकरण.',
     color: 'bg-pink-600',
     image: womenImg,
   },
   {
-    slug: 'environment',
-    icon: '🌱',
-    title: 'पर्यावरण',
-    shortDesc: 'वृक्षारोपण आणि पर्यावरण संवर्धन उपक्रम',
-    fullDesc:
-      'वृक्षारोपण, जलसंवर्धन, प्लास्टिकमुक्त अभियान, स्वच्छता मोहिमा आणि पर्यावरण संवर्धनासाठी जनजागृती.',
-    color: 'bg-accent-600',
-    image: environmentImg,
-  },
-  {
     slug: 'skill-development',
-    icon: '🛠',
     title: 'कौशल्य विकास',
     shortDesc: 'कौशल्य प्रशिक्षणातून स्वावलंबनाचा मार्ग',
     fullDesc:
@@ -61,34 +45,22 @@ export const workAreas = [
     image: skillImg,
   },
   {
-    slug: 'blood-donation',
-    icon: '🩸',
-    title: 'रक्तदान सेवा',
-    shortDesc: 'रुग्णांना जीवनदायी मदत',
+    slug: 'environment',
+    title: 'पर्यावरण',
+    shortDesc: 'वृक्षारोपण आणि पर्यावरण संवर्धन उपक्रम',
     fullDesc:
-      'रक्तदाते नोंदणी, तातडीची रक्त उपलब्धता, रक्तदान शिबिरे आणि रुग्णांना जीवनदायी मदत.',
-    color: 'bg-red-600',
-    image: bloodImg,
+      'वृक्षारोपण, जलसंवर्धन, प्लास्टिकमुक्त अभियान, स्वच्छता मोहिमा आणि पर्यावरण संवर्धनासाठी जनजागृती.',
+    color: 'bg-accent-600',
+    image: environmentImg,
   },
   {
-    slug: 'rural-development',
-    icon: '🌾',
-    title: 'ग्रामीण विकास',
-    shortDesc: 'गावांचा सर्वांगीण विकास',
+    slug: 'cultural-sports',
+    title: 'सांस्कृतिक व क्रीडा',
+    shortDesc: 'सांस्कृतिक कार्यक्रम आणि क्रीडा उपक्रम',
     fullDesc:
-      'ग्रामस्वच्छता, पाणी, शिक्षण, आरोग्य आणि मूलभूत सुविधा उपलब्ध करून गावांचा सर्वांगीण विकास.',
-    color: 'bg-yellow-600',
-    image: ruralImg,
-  },
-  {
-    slug: 'disaster-management',
-    icon: '🚨',
-    title: 'आपत्ती व्यवस्थापन',
-    shortDesc: 'तातडीची मदत आणि पुनर्वसन कार्य',
-    fullDesc:
-      'पूर, वादळ, आग यांसारख्या आपत्तींमध्ये तातडीची मदत, अन्नधान्य, औषधे आणि पुनर्वसन कार्य.',
-    color: 'bg-slate-700',
-    image: disasterImg,
+      'सांस्कृतिक कार्यक्रम, कला व गायन स्पर्धा, क्रीडा स्पर्धांचे आयोजन आणि विद्यार्थ्यांच्या सर्वांगीण व्यक्तिमत्व विकासासाठी उपक्रम.',
+    color: 'bg-gold-600',
+    image: culturalSportsImg,
   },
 ]
 

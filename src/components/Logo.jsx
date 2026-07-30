@@ -16,13 +16,6 @@ export default function Logo({ dark = false }) {
           {orgInfo.name}{' '}
           <span className="text-accent-500">{orgInfo.tagline}</span>
         </span>
-        <span
-          className={`block text-xs font-medium ${
-            dark ? 'text-primary-100' : 'text-primary-900/70'
-          }`}
-        >
-          फाउंडेशन, रत्नागिरी
-        </span>
       </span>
     </Link>
   )

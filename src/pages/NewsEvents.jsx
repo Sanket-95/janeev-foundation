@@ -21,7 +21,7 @@ export default function NewsEvents() {
               <img src={item.image} alt={item.title} className="h-32 w-full rounded-lg object-cover object-top sm:w-48" />
               <div>
                 <h3 className="font-bold text-primary-900">{item.title}</h3>
-                <p className="mt-1 text-xs font-medium text-primary-900/50">{item.source}</p>
+                <p className="mt-1 text-xs font-medium text-primary-900/70">{item.source}</p>
               </div>
             </div>
           ))}
@@ -31,13 +31,13 @@ export default function NewsEvents() {
       <section className="bg-primary-50/50 py-16">
         <div className="section-container text-center">
           <SectionHeading eyebrow="Stay Connected" title="आगामी कार्यक्रम" center />
-          <p className="mx-auto mt-4 max-w-xl text-primary-900/70">
+          <p className="mx-auto mt-4 max-w-xl text-primary-900/80">
             आगामी शिबिरे, वृक्षारोपण मोहीम आणि सामाजिक उपक्रमांच्या तारखांसाठी आमच्या सोशल मीडिया
             पेजेसला भेट द्या किंवा थेट संपर्क साधा.
           </p>
           <a
             href={`mailto:${org.email}`}
-            className="mt-6 inline-block rounded-full bg-primary-700 px-6 py-3 text-sm font-bold text-white hover:bg-primary-800"
+            className="mt-6 inline-block rounded-full bg-gradient-to-r from-primary-700 to-primary-900 px-6 py-3 text-sm font-bold text-white shadow-sm transition-all duration-300 hover:from-primary-800 hover:to-primary-950"
           >
             अधिक माहितीसाठी संपर्क साधा
           </a>
