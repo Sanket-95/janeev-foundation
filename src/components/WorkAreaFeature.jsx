@@ -52,7 +52,7 @@ export default function WorkAreaFeature({ area, index }) {
         <img
           src={area.image}
           alt={area.title}
-          className="aspect-[16/10] w-full rounded-2xl object-cover shadow-lg"
+          className="aspect-[16/10] w-full rounded-2xl object-cover shadow-xl"
           loading="lazy"
         />
       </div>

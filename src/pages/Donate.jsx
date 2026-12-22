@@ -24,7 +24,7 @@ export default function Donate() {
         <SectionHeading eyebrow="Your Contribution" title="तुमच्या देणगीचा परिणाम" center />
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {impact.map((item) => (
-            <div key={item.amount} className="rounded-xl border border-primary-100 bg-white p-6 text-center shadow-sm">
+            <div key={item.amount} className="rounded-xl border border-primary-100 bg-white p-6 text-center shadow-md">
               <p className="text-2xl font-extrabold text-accent-600">{item.amount}</p>
               <p className="mt-2 text-sm text-primary-900/80">{item.desc}</p>
             </div>
@@ -48,20 +48,20 @@ export default function Donate() {
             <div className="mt-8 flex flex-wrap gap-4">
               <a
                 href={`tel:${org.phone}`}
-                className="rounded-full bg-gradient-to-r from-primary-700 to-primary-900 px-6 py-3 text-sm font-bold text-white shadow-sm transition-all duration-300 hover:from-primary-800 hover:to-primary-950"
+                className="rounded-full bg-gradient-to-r from-primary-700 to-primary-900 px-6 py-3 text-sm font-bold text-white shadow-md transition-all duration-300 hover:from-primary-800 hover:to-primary-950"
               >
                 {org.phone}
               </a>
               <Link
                 to="/contact"
-                className="rounded-full bg-gradient-to-r from-accent-500 to-accent-700 px-6 py-3 text-sm font-bold text-white shadow-sm transition-all duration-300 hover:from-accent-600 hover:to-accent-800"
+                className="rounded-full bg-gradient-to-r from-accent-500 to-accent-700 px-6 py-3 text-sm font-bold text-white shadow-md transition-all duration-300 hover:from-accent-600 hover:to-accent-800"
               >
                 संपर्क फॉर्म भरा
               </Link>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-primary-100 bg-white p-8 shadow-sm">
+          <div className="rounded-2xl border border-primary-100 bg-white p-8 shadow-md">
             <h3 className="font-bold text-primary-800">नोंदणी तपशील</h3>
             <ul className="mt-3 space-y-2 text-sm text-primary-900/80">
               {org.registrations.map((reg) => (

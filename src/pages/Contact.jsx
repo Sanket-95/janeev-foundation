@@ -25,21 +25,21 @@ export default function Contact() {
 
       <section className="section-container grid gap-12 py-16 lg:grid-cols-2">
         <div className="space-y-5">
-          <div className="rounded-xl border border-primary-100 bg-white p-6 shadow-sm">
+          <div className="rounded-xl border border-primary-100 bg-white p-6 shadow-md">
             <h3 className="font-bold text-primary-800">फोन</h3>
             <a href={`tel:${org.phone}`} className="mt-1 block text-primary-900/80 hover:text-primary-700">{org.phone}</a>
           </div>
-          <div className="rounded-xl border border-primary-100 bg-white p-6 shadow-sm">
+          <div className="rounded-xl border border-primary-100 bg-white p-6 shadow-md">
             <h3 className="font-bold text-primary-800">ईमेल</h3>
             <a href={`mailto:${org.email}`} className="mt-1 block break-all text-primary-900/80 hover:text-primary-700">{org.email}</a>
           </div>
-          <div className="rounded-xl border border-primary-100 bg-white p-6 shadow-sm">
+          <div className="rounded-xl border border-primary-100 bg-white p-6 shadow-md">
             <h3 className="font-bold text-primary-800">पत्ता</h3>
             <p className="mt-1 text-primary-900/80">{org.address}</p>
           </div>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4 rounded-2xl border border-primary-100 bg-white p-6 shadow-sm sm:p-8">
+        <form onSubmit={handleSubmit} className="space-y-4 rounded-2xl border border-primary-100 bg-white p-6 shadow-md sm:p-8">
           <div>
             <label className="mb-1 block text-sm font-semibold text-primary-900">नाव</label>
             <input
@@ -96,7 +96,7 @@ export default function Contact() {
           <button
             type="submit"
             disabled={status === 'sending'}
-            className="w-full rounded-full bg-gradient-to-r from-primary-700 to-primary-900 px-6 py-3 text-sm font-bold text-white shadow-sm transition-all duration-300 hover:from-primary-800 hover:to-primary-950 disabled:opacity-60"
+            className="w-full rounded-full bg-gradient-to-r from-primary-700 to-primary-900 px-6 py-3 text-sm font-bold text-white shadow-md transition-all duration-300 hover:from-primary-800 hover:to-primary-950 disabled:opacity-60"
           >
             {status === 'sending' ? 'पाठवत आहे...' : 'संदेश पाठवा'}
           </button>

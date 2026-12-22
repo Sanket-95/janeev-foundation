@@ -16,7 +16,7 @@ export default function Navbar() {
   const [workOpen, setWorkOpen] = useState(false)
 
   return (
-    <header className="sticky top-0 z-50 shadow-sm">
+    <header className="sticky top-0 z-50 shadow-md">
       {/* Top utility bar */}
       <div className="hidden bg-gradient-to-r from-primary-800 to-primary-900 text-primary-50 md:block">
         <div className="section-container flex items-center justify-between py-1.5 text-xs">
@@ -51,7 +51,7 @@ export default function Navbar() {
             >
               <NavLink to="/our-work" className={navLinkClass}>आमचे कार्य ▾</NavLink>
               {workOpen && (
-                <div className="absolute left-0 top-full w-64 rounded-lg border border-primary-100 bg-white py-2 shadow-lg">
+                <div className="absolute left-0 top-full w-64 rounded-lg border border-primary-100 bg-white py-2 shadow-xl">
                   {workAreas.map((area) => (
                     <Link
                       key={area.slug}
@@ -75,7 +75,7 @@ export default function Navbar() {
           <div className="hidden lg:block">
             <Link
               to="/contact"
-              className="rounded-full bg-gradient-to-r from-primary-700 to-primary-900 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:from-accent-600 hover:to-accent-800"
+              className="rounded-full bg-gradient-to-r from-primary-700 to-primary-900 px-5 py-2.5 text-sm font-semibold text-white shadow-md transition-all duration-300 hover:from-accent-600 hover:to-accent-800"
             >
               संपर्क साधा
             </Link>
@@ -116,7 +116,7 @@ export default function Navbar() {
             <Link
               onClick={() => setMobileOpen(false)}
               to="/contact"
-              className="mt-2 rounded-full bg-gradient-to-r from-primary-700 to-primary-900 px-5 py-2.5 text-center text-sm font-semibold text-white shadow-sm"
+              className="mt-2 rounded-full bg-gradient-to-r from-primary-700 to-primary-900 px-5 py-2.5 text-center text-sm font-semibold text-white shadow-md"
             >
               संपर्क साधा
             </Link>

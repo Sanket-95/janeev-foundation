@@ -18,13 +18,13 @@ export default function Hero() {
         <div className="mt-8 flex flex-wrap justify-center gap-4">
           <Link
             to="/about"
-            className="rounded-full bg-gradient-to-r from-primary-700 to-primary-900 px-6 py-3 text-sm font-bold text-white shadow-md transition-all duration-300 hover:from-primary-800 hover:to-primary-950"
+            className="rounded-full bg-gradient-to-r from-primary-700 to-primary-900 px-6 py-3 text-sm font-bold text-white shadow-lg transition-all duration-300 hover:from-primary-800 hover:to-primary-950"
           >
             आमच्याबदल अधिक जाणून घ्या
           </Link>
           <Link
             to="/donate"
-            className="rounded-full bg-gradient-to-r from-accent-500 to-accent-700 px-6 py-3 text-sm font-bold text-white shadow-md transition-all duration-300 hover:from-accent-600 hover:to-accent-800"
+            className="rounded-full bg-gradient-to-r from-accent-500 to-accent-700 px-6 py-3 text-sm font-bold text-white shadow-lg transition-all duration-300 hover:from-accent-600 hover:to-accent-800"
           >
             देणगी द्या
           </Link>

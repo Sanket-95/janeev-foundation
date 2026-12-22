@@ -16,7 +16,7 @@ export default function NewsEvents() {
           {news.map((item) => (
             <div
               key={item.title}
-              className="flex flex-col gap-4 rounded-xl border border-primary-100 bg-white p-4 shadow-sm sm:flex-row sm:items-center"
+              className="flex flex-col gap-4 rounded-xl border border-primary-100 bg-white p-4 shadow-md sm:flex-row sm:items-center"
             >
               <img src={item.image} alt={item.title} className="h-32 w-full rounded-lg object-cover object-top sm:w-48" />
               <div>
@@ -37,7 +37,7 @@ export default function NewsEvents() {
           </p>
           <a
             href={`mailto:${org.email}`}
-            className="mt-6 inline-block rounded-full bg-gradient-to-r from-primary-700 to-primary-900 px-6 py-3 text-sm font-bold text-white shadow-sm transition-all duration-300 hover:from-primary-800 hover:to-primary-950"
+            className="mt-6 inline-block rounded-full bg-gradient-to-r from-primary-700 to-primary-900 px-6 py-3 text-sm font-bold text-white shadow-md transition-all duration-300 hover:from-primary-800 hover:to-primary-950"
           >
             अधिक माहितीसाठी संपर्क साधा
           </a>

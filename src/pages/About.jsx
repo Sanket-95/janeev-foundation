@@ -24,7 +24,7 @@ export default function About() {
               ))}
             </div>
           </div>
-          <img src={teamPhoto} alt="जाणीव फाउंडेशन टीम" className="rounded-2xl object-cover shadow-lg" />
+          <img src={teamPhoto} alt="जाणीव फाउंडेशन टीम" className="rounded-2xl object-cover shadow-xl" />
         </div>
       </section>
 
@@ -43,12 +43,12 @@ export default function About() {
 
       <section className="section-container py-16">
         <div className="grid gap-8 sm:grid-cols-2">
-          <div className="rounded-2xl border border-primary-100 bg-white p-8 shadow-sm">
+          <div className="rounded-2xl border border-primary-100 bg-white p-8 shadow-md">
             <span className="inline-block h-1.5 w-14 rounded-full bg-primary-600" />
             <h3 className="mt-4 text-xl font-bold text-primary-800">{about.vision.heading}</h3>
             <p className="mt-2 leading-relaxed text-primary-900/80">{about.vision.text}</p>
           </div>
-          <div className="rounded-2xl border border-accent-100 bg-white p-8 shadow-sm">
+          <div className="rounded-2xl border border-accent-100 bg-white p-8 shadow-md">
             <span className="inline-block h-1.5 w-14 rounded-full bg-accent-500" />
             <h3 className="mt-4 text-xl font-bold text-accent-600">{about.mission.heading}</h3>
             <p className="mt-2 leading-relaxed text-primary-900/80">{about.mission.text}</p>

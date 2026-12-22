@@ -1,6 +1,6 @@
 export default function PhotoCard({ image, label, category }) {
   return (
-    <figure className="group relative overflow-hidden rounded-xl bg-primary-950 shadow-sm">
+    <figure className="group relative overflow-hidden rounded-xl bg-primary-950 shadow-md">
       <img
         src={image}
         alt={label}

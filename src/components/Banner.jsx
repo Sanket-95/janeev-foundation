@@ -1,23 +1,48 @@
+import { useEffect, useState } from 'react'
 import { getBanners } from '../data/api'
 
-// Renders the first banner cropped into a fixed rectangular strip (not
-// the image's full native height) so it reads as a banner, not a
-// full-screen photo. Ready for a carousel later: swap the single render
-// below for a cycling index over `banners`.
-export default function Banner() {
-  const banners = getBanners()
-  const banner = banners[0]
+const CROSSFADE_INTERVAL_MS = 5000
 
-  if (!banner) return null
+// Fetches the banner list (DB-backed, with a local fallback baked into
+// getBanners) and crossfades between them. Single-banner case renders
+// statically — no point animating one image against itself.
+export default function Banner() {
+  const [banners, setBanners] = useState([])
+  const [activeIndex, setActiveIndex] = useState(0)
+
+  useEffect(() => {
+    let cancelled = false
+    getBanners().then((result) => {
+      if (!cancelled) setBanners(result)
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  useEffect(() => {
+    if (banners.length < 2) return undefined
+    const timer = setInterval(() => {
+      setActiveIndex((i) => (i + 1) % banners.length)
+    }, CROSSFADE_INTERVAL_MS)
+    return () => clearInterval(timer)
+  }, [banners.length])
+
+  if (banners.length === 0) return null
 
   return (
-    <div className="aspect-[16/9] max-h-48 w-full overflow-hidden sm:aspect-[2/1] sm:max-h-72 lg:max-h-80">
-      <img
-        src={banner.image}
-        alt={banner.alt}
-        className="h-full w-full object-cover object-center"
-        loading="eager"
-      />
+    <div className="relative aspect-[16/9] max-h-48 w-full overflow-hidden sm:aspect-[2/1] sm:max-h-72 lg:max-h-80">
+      {banners.map((banner, index) => (
+        <img
+          key={banner.image}
+          src={banner.image}
+          alt={banner.alt}
+          className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity ease-[cubic-bezier(0.45,0,0.15,1)] duration-[1800ms] will-change-[opacity] ${
+            index === activeIndex ? 'opacity-100' : 'opacity-0'
+          }`}
+          loading={index === 0 ? 'eager' : 'lazy'}
+        />
+      ))}
     </div>
   )
 }

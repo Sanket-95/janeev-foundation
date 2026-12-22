@@ -65,7 +65,7 @@ export default function Footer() {
           </ul>
           <Link
             to="/donate"
-            className="mt-5 inline-block rounded-full bg-gradient-to-r from-accent-500 to-accent-700 px-6 py-2.5 text-sm font-bold text-white shadow-sm transition-all duration-300 hover:from-accent-600 hover:to-accent-800"
+            className="mt-5 inline-block rounded-full bg-gradient-to-r from-accent-500 to-accent-700 px-6 py-2.5 text-sm font-bold text-white shadow-md transition-all duration-300 hover:from-accent-600 hover:to-accent-800"
           >
             देणगी द्या
           </Link>

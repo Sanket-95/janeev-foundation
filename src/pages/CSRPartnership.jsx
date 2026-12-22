@@ -29,7 +29,7 @@ export default function CSRPartnership() {
         />
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {benefits.map((b) => (
-            <div key={b.text} className="rounded-xl border border-primary-100 bg-white p-6 text-center shadow-sm">
+            <div key={b.text} className="rounded-xl border border-primary-100 bg-white p-6 text-center shadow-md">
               <p className="text-sm font-semibold text-primary-900/90">{b.text}</p>
             </div>
           ))}
@@ -43,7 +43,7 @@ export default function CSRPartnership() {
             {workAreas.map((area) => (
               <span
                 key={area.slug}
-                className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-primary-800 shadow-sm"
+                className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-primary-800 shadow-md"
               >
                 {area.title}
               </span>
@@ -61,7 +61,7 @@ export default function CSRPartnership() {
         </p>
         <Link
           to="/contact"
-          className="mt-6 inline-block rounded-full bg-gradient-to-r from-primary-700 to-primary-900 px-6 py-3 text-sm font-bold text-white shadow-sm transition-all duration-300 hover:from-primary-800 hover:to-primary-950"
+          className="mt-6 inline-block rounded-full bg-gradient-to-r from-primary-700 to-primary-900 px-6 py-3 text-sm font-bold text-white shadow-md transition-all duration-300 hover:from-primary-800 hover:to-primary-950"
         >
           संपर्क साधा
         </Link>

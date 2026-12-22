@@ -4,7 +4,7 @@ export default function WorkAreaCard({ area }) {
   return (
     <Link
       to={`/our-work/${area.slug}`}
-      className="group flex flex-col overflow-hidden rounded-xl border border-primary-100 bg-white shadow-sm transition-shadow hover:shadow-lg"
+      className="group flex flex-col overflow-hidden rounded-xl border border-primary-100 bg-white shadow-md transition-shadow hover:shadow-xl"
     >
       <div className="relative h-40 overflow-hidden">
         <img

@@ -63,7 +63,7 @@ export default function Home() {
           <SectionHeading eyebrow="Recognition" title="पुरस्कार व सन्मान" center />
           <div className="mt-10 grid gap-6 sm:grid-cols-3">
             {awards.map((award) => (
-              <div key={award.title} className="overflow-hidden rounded-xl border border-primary-100 bg-white shadow-sm">
+              <div key={award.title} className="overflow-hidden rounded-xl border border-primary-100 bg-white shadow-md">
                 <div className="h-1 bg-gradient-to-r from-primary-500 to-accent-500" />
                 <img src={award.image} alt={award.title} className="h-44 w-full object-cover" loading="lazy" />
                 <div className="p-4">
@@ -87,7 +87,7 @@ export default function Home() {
             <Link to="/volunteer" className="rounded-full bg-white px-6 py-3 text-sm font-bold text-primary-800 hover:bg-primary-50">
               स्वयंसेवक बना
             </Link>
-            <Link to="/donate" className="rounded-full bg-gradient-to-r from-accent-500 to-accent-700 px-6 py-3 text-sm font-bold text-white shadow-sm transition-all duration-300 hover:from-accent-600 hover:to-accent-800">
+            <Link to="/donate" className="rounded-full bg-gradient-to-r from-accent-500 to-accent-700 px-6 py-3 text-sm font-bold text-white shadow-md transition-all duration-300 hover:from-accent-600 hover:to-accent-800">
               देणगी द्या
             </Link>
             <Link to="/csr-partnership" className="rounded-full border-2 border-white px-6 py-3 text-sm font-bold text-white hover:bg-white/10">

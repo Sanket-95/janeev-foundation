@@ -24,7 +24,7 @@ export default function WorkAreaDetail() {
             <p className="text-lg leading-relaxed text-primary-900/90">{area.fullDesc}</p>
             <Link
               to="/volunteer"
-              className="mt-8 inline-block rounded-full bg-gradient-to-r from-primary-700 to-primary-900 px-6 py-3 text-sm font-bold text-white shadow-sm transition-all duration-300 hover:from-primary-800 hover:to-primary-950"
+              className="mt-8 inline-block rounded-full bg-gradient-to-r from-primary-700 to-primary-900 px-6 py-3 text-sm font-bold text-white shadow-md transition-all duration-300 hover:from-primary-800 hover:to-primary-950"
             >
               या उपक्रमात सहभागी व्हा
             </Link>

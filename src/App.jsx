@@ -13,11 +13,35 @@ import Donate from './pages/Donate'
 import NewsEvents from './pages/NewsEvents'
 import Contact from './pages/Contact'
 import NotFound from './pages/NotFound'
+import Login from './pages/Login'
+import AdminLayout from './components/AdminLayout'
+import AdminDashboard from './pages/AdminDashboard'
+import BannerManager from './pages/BannerManager'
+import GalleryManager from './pages/GalleryManager'
+import AwardsManager from './pages/AwardsManager'
+import RequireAdminAuth from './components/RequireAdminAuth'
 
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
+        {/* Standalone, no site navbar/footer — unrelated to the public site */}
+        <Route path="/login" element={<Login />} />
+
+        <Route
+          path="/admin"
+          element={
+            <RequireAdminAuth>
+              <AdminLayout />
+            </RequireAdminAuth>
+          }
+        >
+          <Route index element={<AdminDashboard />} />
+          <Route path="banners" element={<BannerManager />} />
+          <Route path="gallery" element={<GalleryManager />} />
+          <Route path="awards" element={<AwardsManager />} />
+        </Route>
+
         <Route element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="about" element={<About />} />

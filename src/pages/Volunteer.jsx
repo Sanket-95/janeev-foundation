@@ -39,7 +39,7 @@ export default function Volunteer() {
           </ul>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4 rounded-2xl border border-primary-100 bg-white p-6 shadow-sm sm:p-8">
+        <form onSubmit={handleSubmit} className="space-y-4 rounded-2xl border border-primary-100 bg-white p-6 shadow-md sm:p-8">
           <div>
             <label className="mb-1 block text-sm font-semibold text-primary-900">पूर्ण नाव</label>
             <input
@@ -104,7 +104,7 @@ export default function Volunteer() {
           <button
             type="submit"
             disabled={status === 'sending'}
-            className="w-full rounded-full bg-gradient-to-r from-primary-700 to-primary-900 px-6 py-3 text-sm font-bold text-white shadow-sm transition-all duration-300 hover:from-primary-800 hover:to-primary-950 disabled:opacity-60"
+            className="w-full rounded-full bg-gradient-to-r from-primary-700 to-primary-900 px-6 py-3 text-sm font-bold text-white shadow-md transition-all duration-300 hover:from-primary-800 hover:to-primary-950 disabled:opacity-60"
           >
             {status === 'sending' ? 'पाठवत आहे...' : 'नोंदणी करा'}
           </button>

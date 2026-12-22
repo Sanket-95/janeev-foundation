@@ -10,7 +10,7 @@ export default function Awards() {
       <section className="section-container py-16">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {awards.map((award) => (
-            <article key={award.title} className="overflow-hidden rounded-xl border border-primary-100 bg-white shadow-sm">
+            <article key={award.title} className="overflow-hidden rounded-xl border border-primary-100 bg-white shadow-md">
               <div className="h-1 bg-gradient-to-r from-primary-500 to-accent-500" />
               <img src={award.image} alt={award.title} className="h-56 w-full object-cover" loading="lazy" />
               <div className="p-5">

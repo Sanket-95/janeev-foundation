@@ -1,0 +1,131 @@
+# Help — running and continuing development
+
+## 1. Start the website (development)
+
+1. Start **MySQL** (Windows service / XAMPP / MySQL Workbench — whatever you use).
+2. Terminal 1 — frontend:
+   ```
+   cd "D:\Client\Janeev Foundation Website\Website"
+   npm run dev
+   ```
+3. Terminal 2 — API:
+   ```
+   cd "D:\Client\Janeev Foundation Website\Website\server"
+   npm run dev
+   ```
+   (Use the folder where you cloned the repo if it's a different laptop.)
+
+| What | URL |
+|---|---|
+| Website | http://localhost:5173 |
+| From phone on same Wi-Fi | http://<PC-IP>:5173 |
+| Admin login | http://localhost:5173/login |
+| API check | http://localhost:4000/api/health -> `{"ok":true}` |
+
+Stop: press `Ctrl + C` in each terminal.
+
+Production (live server) does **not** use `npm run dev` — see `DEPLOY.md`:
+build with `npm run build`, run the API with `pm2`, serve through Nginx.
+
+## 2. Useful commands
+
+```
+npm install                 # after cloning / when package.json changes (run in Website and in Website/server)
+npm run build               # production build -> dist/
+npm run lint                # check code
+node scripts/createAdmin.js <username> <password> admin   # (inside server/) new admin login
+```
+
+Banner images must be **2064 × 512 px** (the admin upload crops to this).
+
+## 3. Set up on a new laptop
+
+1. Install **Node.js 24 LTS**, **Git**, **MySQL 8**.
+2. Clone:
+   ```
+   git clone https://github.com/Sanket-95/janeev-foundation.git Website
+   cd Website && npm install
+   cd server && npm install
+   ```
+3. `Website/.env` is in the repo already. Optional: `cd server` and copy
+   `.env.example` to `.env`, fill in DB password and `JWT_SECRET`
+   (without it, it uses MySQL user `root` with no password).
+4. Database — choose one:
+   - **Fresh:** `mysql -u root -p < server/schema.sql`, then copy the two seed images:
+     `mkdir server\uploads\banners` and copy `public\banners\*.png` into it.
+     Create an admin with `createAdmin.js`.
+   - **Same data as the old laptop:** see §4.
+5. Start as in §1.
+
+## 4. Moving data between laptops (not in git)
+
+Git carries only code. Two things must be copied by hand (USB / Google Drive):
+
+| What | Old laptop | New laptop |
+|---|---|---|
+| Database | `mysqldump -u root janeev > janeev.sql` | `mysql -u root -e "CREATE DATABASE janeev"` then `mysql -u root janeev < janeev.sql` |
+| Uploaded banners | copy folder `server/uploads/` | paste into `server/uploads/` |
+
+Never commit `janeev.sql` — it contains admin passwords, and the GitHub repo is public.
+
+## 5. Continue development with an AI assistant
+
+Project knowledge for AI is in **`docs/HANDOVER.md`** (rules, status, decisions) and
+**`docs/ARCHITECTURE.md`**. Both Claude Code and opencode load the handover automatically
+when started **inside the `Website` folder** (`CLAUDE.md` / `opencode.json`).
+
+### Claude Code
+```
+cd Website
+claude
+```
+
+### opencode (free)
+```
+npm install -g opencode-ai      # one time
+cd Website
+opencode
+```
+First time: type `/models` and pick a free model. Don't run `/init` (it may overwrite
+the project instructions).
+
+opencode keys: `/models` change model · `/new` new chat · `/sessions` old chats ·
+`/undo` undo last change · `/exit` quit · `Tab` switch plan (no changes) / build (makes changes).
+
+### What to say
+
+First message in a new chat:
+> Read docs/HANDOVER.md and docs/ARCHITECTURE.md, then give me a short summary of the
+> project and what is pending. Don't change anything yet.
+
+Examples:
+> Do the code changes in docs/DEPLOY.md section 0.
+>
+> Build the backend for the gallery admin upload the same way banners work
+> (ARCHITECTURE.md section 6), then replace the stub in src/data/api.js.
+>
+> Make the Volunteer and Contact forms save into MySQL.
+>
+> Add bank/UPI details to the Donate page: <details>
+>
+> On the Home page, change the volunteers stat to 500.
+>
+> This error appears on the banner page: <paste error>. Fix it.
+
+At the end of every work session:
+> Update docs/HANDOVER.md (status section) with what we built or decided today, then
+> commit and push.
+
+Tips for free models: one task at a time; use plan mode first for big tasks; commit
+before big changes (`git add -A && git commit -m "checkpoint"`); `git checkout .`
+undoes uncommitted changes.
+
+## 6. Daily git routine (multiple laptops)
+
+```
+git pull            # START of work — get latest from the other laptop
+...work...
+git add -A
+git commit -m "what you changed"
+git push            # END of work — so the other laptop gets it
+```
