@@ -88,7 +88,7 @@ Move data: on the PC `mysqldump -u root janeev > janeev.sql`, copy to the VPS,
 
 ```bash
 sudo mkdir -p /var/www/janeev && sudo chown deploy: /var/www/janeev
-cd /var/www/janeev && git clone https://github.com/Sanket-95/janeev-foundation.git Website
+cd /var/www/janeev && git clone -b main https://github.com/Sanket-95/janeev-foundation.git Website   # main = source only
 
 cd Website/client
 nano .env            # VITE_WHATSAPP_NUMBER=... (baked into the build at build time)
@@ -223,7 +223,7 @@ Cron (`crontab -e`): `30 2 * * * /home/deploy/backup.sh >> /home/deploy/backup.l
 ## 8. Updating the site later
 
 ```bash
-cd /var/www/janeev/Website && git pull
+cd /var/www/janeev/Website && git pull origin main
 cd client && npm ci && npm run build && cd ..             # if frontend changed
 cd server && npm ci --omit=dev && pm2 restart janeev-api  # if backend changed
 ```

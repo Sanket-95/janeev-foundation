@@ -92,7 +92,12 @@ cd Website/server && npm run dev    # API       http://localhost:4000
 ## 6. Owner / workflow notes
 
 - Owner works on more than one laptop. Code syncs through GitHub
-  (`origin` = github.com/Sanket-95/janeev-foundation, branch `main`).
+  (`origin` = github.com/Sanket-95/janeev-foundation).
+- **Branches:** `dev` = source + docs + AI files — **work and commit here**.
+  `main` = website source only (`client/`, `server/`, README), deployed to the VPS.
+  Never merge `dev` into `main` and never add docs/AI files to `main`. Releasing to
+  `main` copies only `client/` and `server/` — exact commands in HELP.md §6. Only
+  release when the owner asks.
   Database content and `server/uploads/` do **not** sync through git — see HELP.md §4.
 - Owner may use opencode (free models) as well as Claude. `opencode.json` loads this
   file automatically; `CLAUDE.md` imports it for Claude Code.

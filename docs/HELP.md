@@ -50,7 +50,7 @@ Banner images must be **2064 × 512 px** (the admin upload crops to this).
 1. Install **Node.js 24 LTS**, **Git**, **MySQL 8**.
 2. Clone:
    ```
-   git clone https://github.com/Sanket-95/janeev-foundation.git Website
+   git clone -b dev https://github.com/Sanket-95/janeev-foundation.git Website
    cd Website\client && npm install
    cd ..\server     && npm install
    ```
@@ -128,12 +128,33 @@ Tips for free models: one task at a time; use plan mode first for big tasks; com
 before big changes (`git add -A && git commit -m "checkpoint"`); `git checkout .`
 undoes uncommitted changes.
 
-## 6. Daily git routine (multiple laptops)
+## 6. Git branches and daily routine
 
+| Branch | Contains | Used for |
+|---|---|---|
+| `main` | **Website source only**: `client/`, `server/`, README | Deploying (the VPS pulls this). Never put docs here. |
+| `dev`  | Everything: source + `docs/` + AI handover (`CLAUDE.md`, `AGENTS.md`, `opencode.json`) | **All development happens here.** |
+
+Daily work (on `dev`):
 ```
+git checkout dev
 git pull            # START of work — get latest from the other laptop
 ...work...
 git add -A
 git commit -m "what you changed"
 git push            # END of work — so the other laptop gets it
 ```
+
+Release code to `main` (only `client/` and `server/` are copied, docs stay on `dev`):
+```
+git checkout main
+git pull
+git rm -r -q client server
+git checkout dev -- client server
+git commit -m "Release: what changed"
+git push
+git checkout dev
+```
+Then on the VPS: `git pull` + rebuild (see `DEPLOY.md` §8).
+
+Never run `git merge dev` into `main` — that would bring the docs into `main`.
