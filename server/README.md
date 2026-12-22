@@ -25,7 +25,7 @@ only stores the filename + metadata, never binary image data.
    starting the server so the seeded DB rows resolve to real files:
    ```
    mkdir -p uploads/banners
-   cp ../public/banners/janeevbanner.png ../public/banners/janeevbanner3.png uploads/banners/
+   cp ../client/public/banners/janeevbanner.png ../client/public/banners/janeevbanner3.png uploads/banners/
    ```
 
 3. Copy `.env.example` to `.env`, fill in your DB credentials, and set
@@ -69,9 +69,9 @@ Admin routes require `Authorization: Bearer <token>` from `/api/auth/login`.
 
 ## Frontend wiring
 
-The frontend's `src/data/api.js` → `getBanners()` fetches from
-`VITE_API_BASE_URL` (set in `Website/.env`). If the API is unreachable or
+The frontend's `client/src/data/api.js` → `getBanners()` fetches from
+the API base URL (from `VITE_API_PORT` in `client/.env`, see `client/src/utils/apiBase.js`). If the API is unreachable or
 returns nothing, it silently falls back to the local banner list in
-`src/data/banners.js` so the public site never breaks without a backend
+`client/src/data/banners.js` so the public site never breaks without a backend
 running. The admin banner-management pages (`/admin/banners`) have no
 such fallback — they require the backend.

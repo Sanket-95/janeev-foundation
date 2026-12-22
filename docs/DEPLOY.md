@@ -5,7 +5,7 @@ Target: one VPS runs everything. Nginx serves the built React site and forwards
 MySQL is reachable only from the VPS itself.
 
 ```
-Browser ──HTTPS──> Nginx :443 ─┬─ /            -> /var/www/janeev/Website/dist (static React build)
+Browser ──HTTPS──> Nginx :443 ─┬─ /            -> /var/www/janeev/Website/client/dist (static React build)
                                ├─ /api/*       -> http://127.0.0.1:4000
                                └─ /uploads/*   -> http://127.0.0.1:4000
                                                    Node (pm2) ──> MySQL 127.0.0.1:3306
@@ -17,7 +17,7 @@ Replace `example.org` below with the real domain.
 
 ## 0. Code changes required BEFORE deploying
 
-1. **API URL (must fix).** `src/utils/apiBase.js` builds `https://<host>:4000`.
+1. **API URL (must fix).** `client/src/utils/apiBase.js` builds `https://<host>:4000`.
    On the live site that breaks: port 4000 is closed and has no HTTPS. In production
    the API must be on the same origin through Nginx:
    ```js
@@ -36,7 +36,7 @@ Replace `example.org` below with the real domain.
 4. **Admin login has no brute-force protection** and passwords are plain text
    (client's choice). Rate-limit the login in Nginx (section 6) and use a long admin
    password.
-5. Compress big photos in `src/assets/images/` (5.6 MB folder) — faster on Indian mobile networks.
+5. Compress big photos in `client/src/assets/images/` (5.6 MB folder) — faster on Indian mobile networks.
 6. Commit and push everything to GitHub (`origin` = github.com/Sanket-95/janeev-foundation).
    The repo is currently **public** — never commit `server/.env`, DB dumps,
    server IPs/passwords or `server/uploads/`. (Consider making it private on GitHub.)
@@ -89,11 +89,12 @@ Move data: on the PC `mysqldump -u root janeev > janeev.sql`, copy to the VPS,
 ```bash
 sudo mkdir -p /var/www/janeev && sudo chown deploy: /var/www/janeev
 cd /var/www/janeev && git clone https://github.com/Sanket-95/janeev-foundation.git Website
-cd Website
-nano .env            # VITE_WHATSAPP_NUMBER=... (baked into the build at build time)
-npm ci && npm run build          # -> dist/
 
-cd server
+cd Website/client
+nano .env            # VITE_WHATSAPP_NUMBER=... (baked into the build at build time)
+npm ci && npm run build          # -> client/dist/
+
+cd ../server
 cp .env.example .env && nano .env
 #   DB_HOST=127.0.0.1  DB_USER=janeev  DB_PASSWORD=...  DB_NAME=janeev  PORT=4000
 #   JWT_SECRET=<output of: openssl rand -hex 48>
@@ -119,7 +120,7 @@ server {
     listen 80;
     server_name example.org www.example.org;
 
-    root /var/www/janeev/Website/dist;
+    root /var/www/janeev/Website/client/dist;
     index index.html;
     client_max_body_size 10m;          # banner uploads are up to 5 MB
 
@@ -223,8 +224,8 @@ Cron (`crontab -e`): `30 2 * * * /home/deploy/backup.sh >> /home/deploy/backup.l
 
 ```bash
 cd /var/www/janeev/Website && git pull
-npm ci && npm run build                          # if frontend changed
-cd server && npm ci --omit=dev && pm2 restart janeev-api   # if backend changed
+cd client && npm ci && npm run build && cd ..             # if frontend changed
+cd server && npm ci --omit=dev && pm2 restart janeev-api  # if backend changed
 ```
 
 ## 9. Go-live checklist

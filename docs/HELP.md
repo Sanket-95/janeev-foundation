@@ -3,12 +3,12 @@
 ## 1. Start the website (development)
 
 1. Start **MySQL** (Windows service / XAMPP / MySQL Workbench — whatever you use).
-2. Terminal 1 — frontend:
+2. Terminal 1 — frontend (`client/`):
    ```
-   cd "D:\Client\Janeev Foundation Website\Website"
+   cd "D:\Client\Janeev Foundation Website\Website\client"
    npm run dev
    ```
-3. Terminal 2 — API:
+3. Terminal 2 — API (`server/`):
    ```
    cd "D:\Client\Janeev Foundation Website\Website\server"
    npm run dev
@@ -29,11 +29,18 @@ build with `npm run build`, run the API with `pm2`, serve through Nginx.
 
 ## 2. Useful commands
 
+The project has two separate apps, each with its own `package.json`:
+`client/` (frontend) and `server/` (backend). Run npm commands inside the right folder.
+
 ```
-npm install                 # after cloning / when package.json changes (run in Website and in Website/server)
-npm run build               # production build -> dist/
+# in client/
+npm install                 # after cloning / when package.json changes
+npm run build               # production build -> client/dist/
 npm run lint                # check code
-node scripts/createAdmin.js <username> <password> admin   # (inside server/) new admin login
+
+# in server/
+npm install
+node scripts/createAdmin.js <username> <password> admin   # new admin login
 ```
 
 Banner images must be **2064 × 512 px** (the admin upload crops to this).
@@ -44,15 +51,15 @@ Banner images must be **2064 × 512 px** (the admin upload crops to this).
 2. Clone:
    ```
    git clone https://github.com/Sanket-95/janeev-foundation.git Website
-   cd Website && npm install
-   cd server && npm install
+   cd Website\client && npm install
+   cd ..\server     && npm install
    ```
-3. `Website/.env` is in the repo already. Optional: `cd server` and copy
+3. `client/.env` is in the repo already. Optional: `cd server` and copy
    `.env.example` to `.env`, fill in DB password and `JWT_SECRET`
    (without it, it uses MySQL user `root` with no password).
 4. Database — choose one:
    - **Fresh:** `mysql -u root -p < server/schema.sql`, then copy the two seed images:
-     `mkdir server\uploads\banners` and copy `public\banners\*.png` into it.
+     `mkdir server\uploads\banners` and copy `client\public\banners\*.png` into it.
      Create an admin with `createAdmin.js`.
    - **Same data as the old laptop:** see §4.
 5. Start as in §1.
@@ -72,7 +79,8 @@ Never commit `janeev.sql` — it contains admin passwords, and the GitHub repo i
 
 Project knowledge for AI is in **`docs/HANDOVER.md`** (rules, status, decisions) and
 **`docs/ARCHITECTURE.md`**. Both Claude Code and opencode load the handover automatically
-when started **inside the `Website` folder** (`CLAUDE.md` / `opencode.json`).
+when started **inside the `Website` folder** — the repo root, not `client/` or
+`server/` (`CLAUDE.md` / `opencode.json` live there).
 
 ### Claude Code
 ```
@@ -102,7 +110,7 @@ Examples:
 > Do the code changes in docs/DEPLOY.md section 0.
 >
 > Build the backend for the gallery admin upload the same way banners work
-> (ARCHITECTURE.md section 6), then replace the stub in src/data/api.js.
+> (ARCHITECTURE.md section 6), then replace the stub in client/src/data/api.js.
 >
 > Make the Volunteer and Contact forms save into MySQL.
 >

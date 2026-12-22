@@ -17,8 +17,8 @@ Other docs (all in `docs/`):
 ## 1. Project in one paragraph
 
 Website for **जाणीव फाउंडेशन (Janeev Foundation), Ratnagiri**, an NGO, domain
-**janeevfoundation.org**. Public site in **Marathi**. React (Vite) frontend + small
-Express/MySQL API used for the homepage banner carousel and an admin panel. The owner
+**janeevfoundation.org**. Public site in **Marathi**. Two separate apps in one repo:
+**`client/`** = React (Vite) frontend, **`server/`** = small Express/MySQL API used for the homepage banner carousel and an admin panel. The owner
 is a freelance developer building it for the foundation. Small site, light logic.
 
 ## 2. Current status (update this section as work progresses)
@@ -35,8 +35,8 @@ Stubs (UI exists, nothing is saved):
 Waiting on the client:
 - Donate page bank/UPI details
 - Real upcoming events for News & Events
-- Real YouTube video IDs (`src/data/galleryVideos.js` has `REPLACE_WITH_YOUTUBE_ID`)
-- Facebook/Instagram/YouTube links (`orgInfo.social` in `src/data/siteContent.js` are `#`)
+- Real YouTube video IDs (`client/src/data/galleryVideos.js` has `REPLACE_WITH_YOUTUBE_ID`)
+- Facebook/Instagram/YouTube links (`orgInfo.social` in `client/src/data/siteContent.js` are `#`)
 
 Deployment (as of 2026-12-22):
 - BigRock self-managed VPS bought: plan "NVMe 4" (4 GB RAM, 100 GB NVMe), 12 months.
@@ -54,10 +54,10 @@ Suggested next tasks, in order:
 
 ## 3. Rules you must follow
 
-1. **All data access goes through `src/data/api.js`.** Pages/components must not import
+1. **All data access goes through `client/src/data/api.js`.** Pages/components must not import
    `siteContent.js`, `workAreas.js`, `gallery.js`, etc. directly. (Exception that exists
    today: `Layout.jsx` imports `orgInfo` directly — fine to leave, don't add more.)
-2. **Never hardcode `localhost`** for the API — use `getApiBase()` from `src/utils/apiBase.js`.
+2. **Never hardcode `localhost`** for the API — use `getApiBase()` from `client/src/utils/apiBase.js`.
 3. **Keep the fallback pattern:** public pages must still render if the API is down.
 4. **Passwords in `logincrd` are plain text on purpose — the client asked for no hashing.**
    Do not change this unless the owner asks.
@@ -66,7 +66,7 @@ Suggested next tasks, in order:
 6. Use the brand Tailwind scales (`primary-*`, `accent-*`, `gold-*`), not raw hex.
 7. Don't add UI/component libraries without asking. Plain React + Tailwind.
 8. Don't replace the real foundation photos with stock images.
-9. Run `npm run lint` after changes and check the page in the browser.
+9. Run `npm run lint` (in `client/`) after changes and check the page in the browser.
 10. Commit small, clear commits. Never commit `.env` secrets or uploads.
 
 ## 4. Client decisions (don't change without asking)
@@ -85,7 +85,7 @@ Suggested next tasks, in order:
 
 MySQL running, then:
 ```
-cd Website        && npm run dev    # frontend  http://localhost:5173
+cd Website/client && npm run dev    # frontend  http://localhost:5173
 cd Website/server && npm run dev    # API       http://localhost:4000
 ```
 

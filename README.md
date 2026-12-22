@@ -1,16 +1,20 @@
 # जाणीव फाउंडेशन — Website
 
-Website for Janeev Foundation (Ratnagiri). React + Vite + Tailwind frontend,
-Node/Express + MySQL API for the homepage banners and the admin panel.
-Public content is in Marathi.
+Website for Janeev Foundation (Ratnagiri). Public content is in Marathi.
+
+```
+client/   frontend — React + Vite + Tailwind
+server/   backend  — Node/Express + MySQL API (homepage banners, admin panel)
+docs/     documentation
+```
 
 ## Quick start (development)
 
 MySQL running, then two terminals:
 
 ```
-npm install && npm run dev                  # frontend  http://localhost:5173
-cd server && npm install && npm run dev     # API       http://localhost:4000
+cd client && npm install && npm run dev    # frontend  http://localhost:5173
+cd server && npm install && npm run dev    # API       http://localhost:4000
 ```
 
 ## Documentation (`docs/`)

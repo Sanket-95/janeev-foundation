@@ -7,13 +7,13 @@ Developer reference: how the system is built and what each part does.
 ```
                     ┌──────────────────────────── Browser ─────────────────────────────┐
                     │  React SPA (Vite build)                                          │
-                    │   pages/  ── components/ ──> src/data/api.js  (single data layer)│
+                    │  client/  pages/ ── components/ ──> src/data/api.js (data layer) │
                     └───────────────┬───────────────────────────┬──────────────────────┘
                                     │ local JS modules          │ fetch /api/*, /uploads/*
                                     ▼                           ▼
-                         src/data/*.js (static        Express API (server/, port 4000)
+                  client/src/data/*.js (static        Express API (server/, port 4000)
                          content, photos in              │  routes/  middleware/
-                         src/assets/images)               ▼
+                  client/src/assets/images)               ▼
                                                     MySQL `janeev`   +   server/uploads/banners/
                                                     (banners, logincrd)  (uploaded image files)
 ```
@@ -27,42 +27,47 @@ Developer reference: how the system is built and what each part does.
 
 | Layer | Tech |
 |---|---|
-| Frontend | React 19, React Router 7 (`BrowserRouter`), Vite 8, Tailwind CSS 4 (`@theme` in `src/index.css`), react-image-crop |
+| Frontend | React 19, React Router 7 (`BrowserRouter`), Vite 8, Tailwind CSS 4 (`@theme` in `client/src/index.css`), react-image-crop |
 | Backend | Node.js (dev: v24), Express 4, mysql2 (promise pool), multer (uploads), jsonwebtoken |
 | Database | MySQL 8, database `janeev`, utf8mb4 |
-| Lint | oxlint (`npm run lint`) |
+| Lint | oxlint (`npm run lint`, inside `client/`) |
 | Language | JavaScript ES modules, no TypeScript |
 
 ## 3. Folder structure
 
 ```
-Website/
-  index.html              Vite entry HTML
-  vite.config.js          React + Tailwind plugins; dev server host: true (LAN access)
-  .env                    VITE_WHATSAPP_NUMBER, VITE_API_PORT (public values, baked into build)
-  public/                 favicon; banners/ = 2 seed banner images (copied to server/uploads on setup)
-  src/
-    main.jsx, App.jsx     bootstrap + route table
-    index.css             Tailwind import, brand color scales, fonts, base styles
-    pages/                one component per route (public + admin)
-    components/           shared UI (Navbar, Footer, Layout, Banner, cards, upload forms, ...)
-    data/
-      api.js              THE data-access layer — every page/component imports from here
-      siteContent.js      org info, stats, about text, navigation menu
-      workAreas.js        6 work areas (slug, title, text, images)
-      gallery.js          photo gallery items + categories
-      galleryVideos.js    YouTube video entries (placeholder IDs)
-      mediaCoverage.js    newspaper coverage
-      awards.js           awards list
-      banners.js          local fallback banners
-    assets/images/        real photos extracted from the foundation's profile PDF
-    assets/banners/       banner images used by the local fallback
-    utils/
-      apiBase.js          builds API base URL from the page's hostname + VITE_API_PORT
-      adminSession.js     JWT/username/role in localStorage
-      scrollDirection.js  scroll direction helper for animations
-      youtube.js          YouTube URL/ID helpers
-  server/
+Website/                  git repo root
+  README.md, CLAUDE.md, AGENTS.md, opencode.json   entry docs + AI assistant config
+  docs/                   this documentation
+  client/                 FRONTEND (React + Vite) — own package.json, run npm here
+    index.html            Vite entry HTML
+    vite.config.js        React + Tailwind plugins; dev server host: true (LAN access)
+    .env                  VITE_WHATSAPP_NUMBER, VITE_API_PORT (public values, baked into build)
+    .oxlintrc.json        lint config
+    public/               favicon; banners/ = 2 seed banner images (copied to server/uploads on setup)
+    dist/                 build output (gitignored)
+    src/
+      main.jsx, App.jsx     bootstrap + route table
+      index.css             Tailwind import, brand color scales, fonts, base styles
+      pages/                one component per route (public + admin)
+      components/           shared UI (Navbar, Footer, Layout, Banner, cards, upload forms, ...)
+      data/
+        api.js              THE data-access layer — every page/component imports from here
+        siteContent.js      org info, stats, about text, navigation menu
+        workAreas.js        6 work areas (slug, title, text, images)
+        gallery.js          photo gallery items + categories
+        galleryVideos.js    YouTube video entries (placeholder IDs)
+        mediaCoverage.js    newspaper coverage
+        awards.js           awards list
+        banners.js          local fallback banners
+      assets/images/        real photos extracted from the foundation's profile PDF
+      assets/banners/       banner images used by the local fallback
+      utils/
+        apiBase.js          builds API base URL from the page's hostname + VITE_API_PORT
+        adminSession.js     JWT/username/role in localStorage
+        scrollDirection.js  scroll direction helper for animations
+        youtube.js          YouTube URL/ID helpers
+  server/                 BACKEND (Express + MySQL) — own package.json, run npm here
     index.js              Express app: CORS, JSON, static /uploads, routes, port 4000
     db.js                 MySQL pool from server/.env (defaults: localhost/root/no password/janeev)
     schema.sql            creates DB + tables + seeds 2 banners
@@ -73,12 +78,11 @@ Website/
     middleware/upload.js  multer config: server/uploads/banners, JPG/PNG/WEBP, 5 MB
     scripts/createAdmin.js     CLI to add an admin login
     uploads/              runtime uploaded files (gitignored)
-  docs/                   this documentation
 ```
 
 ## 4. Frontend
 
-### Routing (`src/App.jsx`)
+### Routing (`client/src/App.jsx`)
 
 Public routes render inside `Layout` (Navbar + Footer + floating WhatsApp button +
 scroll-to-top on route change):
@@ -113,7 +117,7 @@ Admin routes (no public Navbar/Footer):
 done by the API on every admin request (`requireAuth` middleware). An expired token
 gives 401 from the API.
 
-### Data layer (`src/data/api.js`)
+### Data layer (`client/src/data/api.js`)
 
 Every page gets data from `api.js`. Today most functions return local modules
 synchronously; backend-backed ones are `async`:
@@ -121,14 +125,14 @@ synchronously; backend-backed ones are `async`:
 | Function | Source |
 |---|---|
 | `getOrgInfo`, `getStats`, `getAbout`, `getNavigation`, `getWorkAreas`, `getWorkArea(slug)`, `getGalleryItems`, `getGalleryCategories`, `getGalleryVideos`, `getMediaCoverage`, `getAwards` | local JS modules |
-| `getBanners()` | `GET /api/banners`; **falls back** to `src/data/banners.js` if the API fails or returns nothing |
+| `getBanners()` | `GET /api/banners`; **falls back** to `client/src/data/banners.js` if the API fails or returns nothing |
 | `loginAdmin`, `getAllBanners`, `toggleBanner`, `uploadBanner`, `deleteBanner` | backend (admin) |
 | `submitVolunteerForm`, `submitContactForm`, `uploadGalleryItem`, `uploadAward` | **stubs** (console.log, return `{ ok: true }`) |
 
 To move any content to the backend: add an API route, then change only that function's
 body in `api.js`, keeping the same return shape.
 
-### API base URL (`src/utils/apiBase.js`)
+### API base URL (`client/src/utils/apiBase.js`)
 
 `protocol://<current page hostname>:<VITE_API_PORT>` — works for localhost and LAN
 devices in development. **For production it must return `''` (same origin through
@@ -136,7 +140,7 @@ Nginx)** — see `DEPLOY.md` section 0.
 
 ### Styling
 
-Tailwind CSS 4 with brand scales in `src/index.css`:
+Tailwind CSS 4 with brand scales in `client/src/index.css`:
 `primary` (lime green #9DCF16), `accent` (orange #FBB33A), `gold` (yellow #F2CC2B).
 Fonts: Noto Sans Devanagari + Poppins (Google Fonts).
 
@@ -197,7 +201,7 @@ the local getter in `api.js`.
 
 | File | Keys |
 |---|---|
-| `Website/.env` | `VITE_WHATSAPP_NUMBER`, `VITE_API_PORT` (default 4000). Public — baked into the JS bundle at build time. |
+| `Website/client/.env` | `VITE_WHATSAPP_NUMBER`, `VITE_API_PORT` (default 4000). Public — baked into the JS bundle at build time. |
 | `Website/server/.env` | `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `PORT`, `JWT_SECRET` (template: `.env.example`). Secret — never commit. |
 
 ## 8. Known limitations
